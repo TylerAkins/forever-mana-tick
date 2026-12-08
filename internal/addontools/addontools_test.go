@@ -111,8 +111,9 @@ func TestCurseForgeExcludesDevelopmentFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, entry := range []string{"cmd", "internal", "go.mod", "AGENTS.md", ".compiled", ".release"} {
-		if !strings.Contains(string(metadata), "\n  - "+entry+"\n") {
+	metadataText := strings.ReplaceAll(string(metadata), "\r\n", "\n")
+	for _, entry := range []string{"cmd", "internal", "go.mod", "AGENTS.md", "CONTRIBUTING.md", ".compiled", ".release"} {
+		if !strings.Contains(metadataText, "\n  - "+entry+"\n") {
 			t.Errorf(".pkgmeta must exclude %s from the installed addon", entry)
 		}
 	}
@@ -219,7 +220,7 @@ func TestRunCompileDryRunListsTheShippedFiles(t *testing.T) {
 	if err := RunCompile([]string{"--root", root, "--dry-run"}, &output); err != nil {
 		t.Fatal(err)
 	}
-	listed := strings.Fields(output.String())
+	listed := strings.Fields(filepath.ToSlash(output.String()))
 	prefix := ".compiled/ForeverManaTick/"
 	if !containsString(listed, prefix+"ForeverManaTick.toc") || !containsString(listed, prefix+"ForeverManaTick.lua") {
 		t.Fatalf("dry run output = %q", output.String())
