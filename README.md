@@ -21,7 +21,7 @@ The installed layout must be `Interface/AddOns/ForeverManaTick/ForeverManaTick.t
 
 ## Compatibility and limitations
 
-This port targets WoW Forever beta build **1.60.1.70338**, Interface **16001**. Retail, Era, and other Classic clients are outside the supported scope. The personal resource display was tested in game; the full client verification checklist remains pending.
+This port targets WoW Forever. Retail, Era, and other Classic clients are outside the supported scope. The personal resource display was tested in game; the full client verification checklist remains pending.
 
 The addon follows Blizzard's default player power bar and, when available, the personal resource display's primary power bar and a druid's alternate mana bar in cat form. If Leatrix Plus is loaded with **Show druid power bar** enabled, its player-frame mana bar also receives the indicators in cat and bear form. The addon finds compatible player mana bars without a Leatrix Plus dependency. Replacement unit frames that hide the default bar can stop timing updates.
 
