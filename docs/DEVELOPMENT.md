@@ -10,7 +10,7 @@ The port initializes at login, resets on world entry and resource-capacity chang
 
 ## Client evidence
 
-Blizzard's `wow_classic_beta` versions feed reported 1.60.1.70338 on 2026-10-10. Interface 16001 is derived from its major, minor, and patch components.
+Blizzard's live WoW Forever `wowf` versions feed reported 1.60.1.71427 on 2026-12-16. Interface 16001 is derived from its major, minor, and patch components. The `wow_classic_beta` feed was used during earlier beta testing, but it now publishes PTR builds such as 1.60.2.71347 and must not drive compatibility release updates.
 
 The [Gethe Forever source for build 1.60.1.70338](https://github.com/Gethe/wow-ui-source/tree/943764493e6b16d63ded3ab304150d1f05e58b57) declares the mana bar in `Blizzard_UnitFrame/Mainline/PlayerFrame.xml` as `PlayerFrame.PlayerFrameContent.PlayerFrameContentMain.ManaBarArea.ManaBar`. The addon resolves this path first and retains the original global as a fallback.
 
