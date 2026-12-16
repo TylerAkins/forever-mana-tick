@@ -1,5 +1,3 @@
-## 1.2.1 - 2026-11-21
+## 1.2.2 - 2026-12-16
 
-- Ignore forbidden Blizzard frames while locating Leatrix Plus druid power bars, fixing a Lua error after combat in cat or bear form.
-
-Targets WoW Forever Interface 16001. The full client verification checklist remains pending.
+- Update WoW Forever compatibility for game build 1.60.2.71347 (Interface 16002).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 - 2026-12-16
+
+- Update WoW Forever compatibility for game build 1.60.2.71347 (Interface 16002).
+
 ## 1.2.1 - 2026-11-21
 
 - Skip forbidden frames during the Leatrix Plus mana bar scan so a protected aura button cannot abort the display refresh.
