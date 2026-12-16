@@ -56,6 +56,29 @@ jobs:
             echo "game_build=${GAME_BUILD}"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Close stale compatibility pull request
+        if: steps.update.outputs.changed == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PR_NUMBER="$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head forever-interface-update \
+            --state open \
+            --limit 1 \
+            --json number \
+            --jq '.[0].number // empty')"
+          if [[ -z "$PR_NUMBER" ]]; then
+            echo "No stale Forever interface pull request is open."
+            exit 0
+          fi
+          gh pr close "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --delete-branch \
+            --comment "Closing automatically because the current Forever interface is already supported on main."
+
       - name: Tests
         if: steps.update.outputs.changed == 'true'
         run: |

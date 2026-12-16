@@ -20,8 +20,8 @@ import (
 	"github.com/TylerAkins/forever-mana-tick/internal/release"
 )
 
-// VersionsURL is Blizzard's public WoW Forever beta version feed.
-const VersionsURL = "https://us.version.battle.net/v2/products/wow_classic_beta/versions"
+// VersionsURL is Blizzard's public WoW Forever live version feed.
+const VersionsURL = "https://us.version.battle.net/v2/products/wowf/versions"
 
 // TOCName is the addon TOC file updated for a new interface.
 const TOCName = "ForeverManaTick.toc"

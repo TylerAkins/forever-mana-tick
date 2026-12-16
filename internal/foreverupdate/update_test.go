@@ -147,7 +147,7 @@ func TestRunPrintsTheFeedURLAndParsedBuild(t *testing.T) {
 	if err := Run([]string{"--print-url"}, &output); err != nil {
 		t.Fatal(err)
 	}
-	if strings.TrimSpace(output.String()) != VersionsURL {
+	if strings.TrimSpace(output.String()) != "https://us.version.battle.net/v2/products/wowf/versions" {
 		t.Fatalf("URL output %q", output.String())
 	}
 	feed := filepath.Join(t.TempDir(), "versions")
